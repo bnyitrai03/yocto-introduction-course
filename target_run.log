@@ -1,0 +1,6 @@
+bence@bence:~$ cd hello/
+bence@bence:~/hello$ ls
+hello  libmessage.so
+bence@bence:~/hello$ chmod +x hello
+bence@bence:~/hello$ ./hello 
+Hello from a shared library!
