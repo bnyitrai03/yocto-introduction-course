@@ -49,6 +49,27 @@ Symbol table '.dynsym' contains 10 entries:
      8: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND abort@GLIBC_2.17 (3)
      9: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_registerTMCloneTable
 
+===== readelf -rW hello (print_message relocation) =====
+
+Relocation section '.rela.dyn' at offset 0x4a0 contains 8 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000001d60  0000000000000403 R_AARCH64_RELATIVE                        7d0
+0000000000001d68  0000000000000403 R_AARCH64_RELATIVE                        780
+0000000000001ff0  0000000000000403 R_AARCH64_RELATIVE                        680
+0000000000002008  0000000000000403 R_AARCH64_RELATIVE                        2008
+0000000000001fd8  0000000400000401 R_AARCH64_GLOB_DAT     0000000000000000 _ITM_deregisterTMCloneTable + 0
+0000000000001fe0  0000000500000401 R_AARCH64_GLOB_DAT     0000000000000000 __cxa_finalize@GLIBC_2.17 + 0
+0000000000001fe8  0000000700000401 R_AARCH64_GLOB_DAT     0000000000000000 __gmon_start__ + 0
+0000000000001ff8  0000000900000401 R_AARCH64_GLOB_DAT     0000000000000000 _ITM_registerTMCloneTable + 0
+
+Relocation section '.rela.plt' at offset 0x560 contains 5 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000001fa8  0000000300000402 R_AARCH64_JUMP_SLOT    0000000000000000 __libc_start_main@GLIBC_2.34 + 0
+0000000000001fb0  0000000500000402 R_AARCH64_JUMP_SLOT    0000000000000000 __cxa_finalize@GLIBC_2.17 + 0
+0000000000001fb8  0000000600000402 R_AARCH64_JUMP_SLOT    0000000000000000 print_message + 0
+0000000000001fc0  0000000700000402 R_AARCH64_JUMP_SLOT    0000000000000000 __gmon_start__ + 0
+0000000000001fc8  0000000800000402 R_AARCH64_JUMP_SLOT    0000000000000000 abort@GLIBC_2.17 + 0
+
 ===== readelf -dW libmessage.so (NEEDED libc, SONAME) =====
 
 Dynamic section at offset 0xda8 contains 28 entries:
@@ -95,3 +116,43 @@ Symbol table '.dynsym' contains 9 entries:
      6: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND puts@GLIBC_2.17 (2)
      7: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_registerTMCloneTable
      8: 00000000000005e0    12 FUNC    GLOBAL DEFAULT   11 print_message
+
+===== readelf -rW main.o (CALL26 reference) =====
+
+Relocation section '.rela.text.startup' at offset 0x538 contains 1 entry:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000008  000000130000011b R_AARCH64_CALL26       0000000000000000 print_message + 0
+
+Relocation section '.rela.debug_info' at offset 0x550 contains 10 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000008  0000000800000102 R_AARCH64_ABS32        0000000000000000 .debug_abbrev + 0
+000000000000000d  0000000c00000102 R_AARCH64_ABS32        0000000000000000 .debug_str + 13
+0000000000000017  0000000d00000102 R_AARCH64_ABS32        0000000000000000 .debug_line_str + 33
+000000000000001b  0000000d00000102 R_AARCH64_ABS32        0000000000000000 .debug_line_str + 0
+000000000000001f  0000000a00000102 R_AARCH64_ABS32        0000000000000000 .debug_rnglists + c
+000000000000002b  0000000b00000102 R_AARCH64_ABS32        0000000000000000 .debug_line + 0
+0000000000000030  0000000c00000102 R_AARCH64_ABS32        0000000000000000 .debug_str + 0
+0000000000000038  0000000c00000102 R_AARCH64_ABS32        0000000000000000 .debug_str + e
+0000000000000043  0000000500000101 R_AARCH64_ABS64        0000000000000000 .text.startup + 0
+000000000000005a  0000000500000101 R_AARCH64_ABS64        0000000000000000 .text.startup + c
+
+Relocation section '.rela.debug_aranges' at offset 0x640 contains 2 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000006  0000000700000102 R_AARCH64_ABS32        0000000000000000 .debug_info + 0
+0000000000000010  0000000500000101 R_AARCH64_ABS64        0000000000000000 .text.startup + 0
+
+Relocation section '.rela.debug_rnglists' at offset 0x670 contains 1 entry:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+000000000000000d  0000000500000101 R_AARCH64_ABS64        0000000000000000 .text.startup + 0
+
+Relocation section '.rela.debug_line' at offset 0x688 contains 5 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000022  0000000d00000102 R_AARCH64_ABS32        0000000000000000 .debug_line_str + 3a
+000000000000002c  0000000d00000102 R_AARCH64_ABS32        0000000000000000 .debug_line_str + 6d
+0000000000000031  0000000d00000102 R_AARCH64_ABS32        0000000000000000 .debug_line_str + 74
+0000000000000036  0000000d00000102 R_AARCH64_ABS32        0000000000000000 .debug_line_str + 7b
+0000000000000040  0000000500000101 R_AARCH64_ABS64        0000000000000000 .text.startup + 0
+
+Relocation section '.rela.eh_frame' at offset 0x700 contains 1 entry:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+000000000000001c  0000000500000105 R_AARCH64_PREL32       0000000000000000 .text.startup + 0
